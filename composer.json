@@ -50,6 +50,11 @@
     "minimum-stability": "dev",
     "prefer-stable": true,
     "replace": {
-        "netgen/layouts-ibexa-site-api": "*"
+        "netgen/layouts-ibexa-site-api": "self.version"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-ibexa6": "3.0.x-dev"
+        }
     }
 }
