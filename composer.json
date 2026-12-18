@@ -1,5 +1,5 @@
 {
-    "name": "netgen/layouts-ibexa-site-api",
+    "name": "se7enxweb/layouts-ibexa-site-api",
     "description": "Netgen Layouts & Ibexa Site API integration",
     "license": "GPL-2.0-only",
     "type": "symfony-bundle",
@@ -11,8 +11,8 @@
     ],
     "require": {
         "php": "^8.4",
-        "netgen/layouts-ibexa": "~2.0.0",
-        "netgen/ibexa-site-api": "^7.0"
+        "se7enxweb/layouts-ibexa": "dev-ibexa6",
+        "se7enxweb/ibexa-site-api": "dev-ibexa6"
     },
     "require-dev": {
         "netgen/layouts-coding-standard": "^3.0",
@@ -49,9 +49,7 @@
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
-    "extra": {
-        "branch-alias": {
-            "dev-master": "2.0.x-dev"
-        }
+    "replace": {
+        "netgen/layouts-ibexa-site-api": "*"
     }
 }
