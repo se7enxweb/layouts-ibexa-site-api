@@ -1,4 +1,4 @@
-# Netgen Layouts & Ibexa Site API integration
+# Exponential Platform Layouts & Ibexa Site API integration
 
 ## Installation instructions
 

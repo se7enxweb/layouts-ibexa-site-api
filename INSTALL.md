@@ -1,8 +1,8 @@
-# Netgen Layouts & Ibexa Site API integration installation instructions
+# Exponential Platform Layouts & Ibexa Site API integration installation instructions
 
 ## Use Composer to install the integration
 
-Run the following command to install Netgen Layouts & Ibexa Site API
+Run the following command to install Exponential Platform Layouts & Ibexa Site API
 integration:
 
 ```
