@@ -2,4 +2,11 @@
 
 ## Installation instructions
 
-[INSTALL.md](INSTALL.md)
+Run the following command to install Netgen Layouts & Ibexa Site API
+integration:
+
+```bash
+composer require netgen/layouts-ibexa-site-api
+```
+
+Symfony Flex will automatically enable the bundle.

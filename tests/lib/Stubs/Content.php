@@ -7,8 +7,6 @@ namespace Netgen\Layouts\Ibexa\SiteApi\Tests\Stubs;
 use Ibexa\Contracts\Core\FieldType\Value;
 use Ibexa\Core\FieldType\Null\Value as NullValue;
 use Netgen\IbexaSiteApi\API\Values\Content as APIContent;
-use Netgen\IbexaSiteApi\API\Values\Field as APIField;
-use Netgen\IbexaSiteApi\API\Values\Location;
 use Netgen\IbexaSiteApi\Core\Site\Values\Field;
 use Pagerfanta\Pagerfanta;
 
@@ -18,27 +16,27 @@ final class Content extends APIContent
 
     protected ContentInfo $contentInfo;
 
-    public function hasField(string $identifier): bool
+    public function hasField(string $identifier): false
     {
         return false;
     }
 
-    public function getField(string $identifier): APIField
+    public function getField(string $identifier): Field
     {
         return new Field();
     }
 
-    public function hasFieldById(int $id): bool
+    public function hasFieldById(int $id): false
     {
         return false;
     }
 
-    public function getFieldById(int $id): APIField
+    public function getFieldById(int $id): Field
     {
         return new Field();
     }
 
-    public function getFirstNonEmptyField(string $firstIdentifier, string ...$otherIdentifiers): APIField
+    public function getFirstNonEmptyField(string $firstIdentifier, string ...$otherIdentifiers): Field
     {
         return new Field();
     }
@@ -63,10 +61,10 @@ final class Content extends APIContent
      */
     public function filterLocations(int $maxPerPage = 25, int $currentPage = 1): Pagerfanta
     {
-        return new Pagerfanta(new Adapter());
+        return new Pagerfanta(new LocationAdapter());
     }
 
-    public function getFieldRelation(string $fieldDefinitionIdentifier): ?APIContent
+    public function getFieldRelation(string $fieldDefinitionIdentifier): self
     {
         return new self();
     }
@@ -77,8 +75,6 @@ final class Content extends APIContent
     }
 
     /**
-     * @param array<mixed> $contentTypeIdentifiers
-     *
      * @return \Pagerfanta\Pagerfanta<\Netgen\IbexaSiteApi\API\Values\Content>
      */
     public function filterFieldRelations(
@@ -87,10 +83,10 @@ final class Content extends APIContent
         int $maxPerPage = 25,
         int $currentPage = 1,
     ): Pagerfanta {
-        return new Pagerfanta(new Adapter());
+        return new Pagerfanta(new ContentAdapter());
     }
 
-    public function getFieldRelationLocation(string $fieldDefinitionIdentifier): ?Location
+    public function getFieldRelationLocation(string $fieldDefinitionIdentifier): null
     {
         return null;
     }
@@ -101,8 +97,6 @@ final class Content extends APIContent
     }
 
     /**
-     * @param array<mixed> $contentTypeIdentifiers
-     *
      * @return \Pagerfanta\Pagerfanta<\Netgen\IbexaSiteApi\API\Values\Location>
      */
     public function filterFieldRelationLocations(
@@ -111,6 +105,139 @@ final class Content extends APIContent
         int $maxPerPage = 25,
         int $currentPage = 1,
     ): Pagerfanta {
-        return new Pagerfanta(new Adapter());
+        return new Pagerfanta(new LocationAdapter());
+    }
+
+    public function getSudoFieldRelation(string $fieldDefinitionIdentifier): self
+    {
+        return new self();
+    }
+
+    public function getSudoFieldRelations(string $fieldDefinitionIdentifier, int $limit = 25): array
+    {
+        return [];
+    }
+
+    /**
+     * @return \Pagerfanta\Pagerfanta<\Netgen\IbexaSiteApi\API\Values\Content>
+     */
+    public function filterSudoFieldRelations(
+        string $fieldDefinitionIdentifier,
+        array $contentTypeIdentifiers = [],
+        int $maxPerPage = 25,
+        int $currentPage = 1,
+    ): Pagerfanta {
+        return new Pagerfanta(new ContentAdapter());
+    }
+
+    public function getSudoFieldRelationLocation(string $fieldDefinitionIdentifier): null
+    {
+        return null;
+    }
+
+    public function getSudoFieldRelationLocations(string $fieldDefinitionIdentifier, int $limit = 25): array
+    {
+        return [];
+    }
+
+    /**
+     * @return \Pagerfanta\Pagerfanta<\Netgen\IbexaSiteApi\API\Values\Location>
+     */
+    public function filterSudoFieldRelationLocations(
+        string $fieldDefinitionIdentifier,
+        array $contentTypeIdentifiers = [],
+        int $maxPerPage = 25,
+        int $currentPage = 1,
+    ): Pagerfanta {
+        return new Pagerfanta(new LocationAdapter());
+    }
+
+    public function getReverseFieldRelations(string $fieldDefinitionIdentifier, int $limit = 25): array
+    {
+        return [];
+    }
+
+    public function getSudoReverseFieldRelations(string $fieldDefinitionIdentifier, int $limit = 25): array
+    {
+        return [];
+    }
+
+    /**
+     * @return \Pagerfanta\Pagerfanta<\Netgen\IbexaSiteApi\API\Values\Content>
+     */
+    public function filterReverseFieldRelations(
+        string $fieldDefinitionIdentifier,
+        array $contentTypeIdentifiers = [],
+        int $maxPerPage = 25,
+        int $currentPage = 1,
+    ): Pagerfanta {
+        return new Pagerfanta(new ContentAdapter());
+    }
+
+    /**
+     * @return \Pagerfanta\Pagerfanta<\Netgen\IbexaSiteApi\API\Values\Content>
+     */
+    public function filterSudoReverseFieldRelations(
+        string $fieldDefinitionIdentifier,
+        array $contentTypeIdentifiers = [],
+        int $maxPerPage = 25,
+        int $currentPage = 1,
+    ): Pagerfanta {
+        return new Pagerfanta(new ContentAdapter());
+    }
+
+    public function getReverseFieldRelationLocations(string $fieldDefinitionIdentifier, int $limit = 25): array
+    {
+        return [];
+    }
+
+    public function getSudoReverseFieldRelationLocations(string $fieldDefinitionIdentifier, int $limit = 25): array
+    {
+        return [];
+    }
+
+    /**
+     * @return \Pagerfanta\Pagerfanta<\Netgen\IbexaSiteApi\API\Values\Location>
+     */
+    public function filterReverseFieldRelationLocations(
+        string $fieldDefinitionIdentifier,
+        array $contentTypeIdentifiers = [],
+        int $maxPerPage = 25,
+        int $currentPage = 1,
+    ): Pagerfanta {
+        return new Pagerfanta(new LocationAdapter());
+    }
+
+    /**
+     * @return \Pagerfanta\Pagerfanta<\Netgen\IbexaSiteApi\API\Values\Location>
+     */
+    public function filterSudoReverseFieldRelationLocations(
+        string $fieldDefinitionIdentifier,
+        array $contentTypeIdentifiers = [],
+        int $maxPerPage = 25,
+        int $currentPage = 1,
+    ): Pagerfanta {
+        return new Pagerfanta(new LocationAdapter());
+    }
+
+    /**
+     * @param mixed[] $parameters
+     */
+    public function getPath(array $parameters = []): string
+    {
+        return '/example';
+    }
+
+    /**
+     * @param mixed[] $parameters
+     */
+    public function getUrl(array $parameters = []): string
+    {
+        return 'https://netgen.io/example';
+    }
+
+    public function getDebugInfo(): array
+    {
+        return [];
     }
 }

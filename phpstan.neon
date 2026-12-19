@@ -1,10 +1,6 @@
-includes:
-    - vendor/phpstan/phpstan-strict-rules/rules.neon
-    - vendor/phpstan/phpstan-symfony/extension.neon
-    - vendor/phpstan/phpstan-symfony/rules.neon
-
 parameters:
-    ignoreErrors:
-        # Ibexa CMS
+    level: 8
 
-        - "#Casting to int something that's already int.#"
+    paths:
+        - lib
+        - bundle
