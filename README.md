@@ -1,8 +1,8 @@
-# Netgen Layouts & Ibexa Site API integration
+# Exponential Platform Layouts & Ibexa Site API integration
 
 ## Installation instructions
 
-Run the following command to install Netgen Layouts & Ibexa Site API
+Run the following command to install Exponential Platform Layouts & Ibexa Site API
 integration:
 
 ```bash
