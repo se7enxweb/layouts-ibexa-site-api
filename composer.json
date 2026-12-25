@@ -1,6 +1,6 @@
 {
     "name": "netgen/layouts-ibexa-site-api",
-    "description": "Netgen Layouts & Ibexa Site API integration",
+    "description": "Exponential Platform Layouts & Ibexa Site API integration",
     "license": "GPL-2.0-only",
     "type": "symfony-bundle",
     "authors": [
